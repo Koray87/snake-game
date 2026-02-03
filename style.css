@@ -1,0 +1,42 @@
+body {
+text-align: center;
+background: #111;
+color: white;
+font-family: Arial;
+}
+
+canvas {
+background: black;
+border: 2px solid white;
+}
+
+.scoreboard {
+display: inline-flex;
+gap: 16px;
+margin: 12px 0 16px;
+padding: 8px 14px;
+border: 1px solid #2b2b2b;
+border-radius: 10px;
+background: #0d0d0d;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.score {
+display: flex;
+flex-direction: column;
+min-width: 110px;
+}
+
+.score .label {
+font-size: 12px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: #9aa0a6;
+margin-bottom: 4px;
+}
+
+.score span {
+font-size: 20px;
+font-weight: 700;
+color: #e8eaed;
+}

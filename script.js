@@ -744,12 +744,16 @@ function createTouchControls() {
     btn.style.borderRadius = "10px";
     btn.style.fontSize = "18px";
     btn.style.touchAction = "none";
-    const handler = (event) => {
+    const handleStart = (event) => {
       event.preventDefault();
       onPress();
     };
-    btn.addEventListener("pointerdown", handler);
-    btn.addEventListener("touchstart", handler, { passive: false });
+    const handleEnd = (event) => {
+      event.preventDefault();
+    };
+    btn.addEventListener("touchstart", handleStart, { passive: false });
+    btn.addEventListener("touchend", handleEnd, { passive: false });
+    btn.addEventListener("touchcancel", handleEnd, { passive: false });
     return btn;
   };
 
@@ -759,7 +763,6 @@ function createTouchControls() {
   pad.appendChild(makeBtn("▲", () => setDirection({ x: 0, y: -1 })));
   pad.appendChild(empty.cloneNode());
   pad.appendChild(makeBtn("◀", () => setDirection({ x: -1, y: 0 })));
-  pad.appendChild(makeBtn("⟳", resetGame));
   pad.appendChild(makeBtn("▶", () => setDirection({ x: 1, y: 0 })));
   pad.appendChild(empty.cloneNode());
   pad.appendChild(makeBtn("▼", () => setDirection({ x: 0, y: 1 })));
@@ -777,13 +780,15 @@ function createTouchControls() {
   startBtn.style.borderRadius = "10px";
   startBtn.style.fontSize = "16px";
   startBtn.style.touchAction = "none";
-  startBtn.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    togglePause();
-  });
   startBtn.addEventListener("touchstart", (event) => {
     event.preventDefault();
     togglePause();
+  }, { passive: false });
+  startBtn.addEventListener("touchend", (event) => {
+    event.preventDefault();
+  }, { passive: false });
+  startBtn.addEventListener("touchcancel", (event) => {
+    event.preventDefault();
   }, { passive: false });
 
   container.appendChild(startBtn);
@@ -793,7 +798,7 @@ function createTouchControls() {
 }
 
 function handleTouchControlsVisibility() {
-  const isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
+  const isSmallScreen = window.matchMedia("(max-width: 900px)").matches;
   const hasTouch = "ontouchstart" in window;
   if (isSmallScreen && hasTouch) {
     if (!document.getElementById("touch-controls")) {
@@ -813,9 +818,7 @@ if ("ontouchstart" in window) {
 window.addEventListener(
   "touchmove",
   (event) => {
-    if (state.started && !state.gameOver) {
-      event.preventDefault();
-    }
+    if (state.started && !state.gameOver) event.preventDefault();
   },
   { passive: false }
 );
